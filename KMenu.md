@@ -72,18 +72,45 @@ Returns a `KMenuColors` instance with the provided or default values.
 
 ---
 
-## ✅ Usage Tips
-
-- Platform-specific icons: use `androidIcon` for Android and `iOSIcon` for iOS.
-- Disabled items will appear faded and won't trigger `onItemClick`.
-- Customize colors by overriding the `colors` parameter with your theme.
+## ✅ Usage Example
 
 ```kotlin
+val menuItems = listOf(
+    KMenuItem(
+        title = "Home sweet Home",
+        androidIcon = Res.drawable.ic_home, // ✅ Use drawable for Android
+        iosIcon = "house" // ✅ Use SF Symbol for iOS
+    ),
+    KMenuItem(
+        title = "Favourite",
+        androidIcon = Res.drawable.ic_star,
+        iosIcon = "star.fill"
+    ),
+    KMenuItem(
+        title = "Settings",
+        androidIcon = Res.drawable.ic_settings,
+        iosIcon = "gear"
+    )
+)
+
 KMenu(
-    title = "Options",
-    items = listOf(KMenuItem("Edit"), KMenuItem("Delete", enabled = false)),
-    onItemClick = { item -> println("Selected: ${item.title}") }
+    title = "Menu",
+    items = menuItems,
+    androidIcon = Res.drawable.ic_settings, // ✅ Use Android drawable icon
+    iOSIcon = "gear", // ✅ Use SF Symbol on iOS
+    onItemClick = { selectedItem ->
+        println("Clicked: ${selectedItem.title}")
+    }
 )
 ```
+
+> 🔹 **Note:**  
+> - On **iOS**, always use valid **SF Symbols** (e.g., `"gear"`).  
+> - On **Android**, provide appropriate **drawable resources** (e.g., `Res.drawable.ic_settings`).  
+> - The `title`, `iOSIcon`, and `androidIcon` in `KMenu(...)` define the **trigger button's appearance**.  
+> - If you want the trigger to show only a **text button**, provide only the `title`.  
+> - If you want an **icon-only button**, provide both `iosIcon` and `androidIcon`.  
+> - You can also combine both **icon and text** — after clicking, the dropdown menu will appear.
+
 
 ---
