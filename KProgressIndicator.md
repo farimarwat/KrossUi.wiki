@@ -62,6 +62,11 @@ Specifies the default diameter of the progress indicator in dp.
 
 ```kotlin
 KProgressIndicator(
-    size = 48.0,
-    color = Color.Red
+    size = 50.0
 )
+```
+
+> 🔹 **Note:**  
+> - `size` defines the width and height of the circular progress indicator in **dp**.  
+> - This component shows an **indeterminate spinner** that works consistently on **both Android and iOS**.
+
