@@ -78,7 +78,14 @@ Creates a `KButtonColors` instance with customizable colors.
 
 ---
 
-## ✅ Usage Tip
+## ✅ Usage Example
 
-Always prefer passing custom `KButtonColors` when branding or theming your app. If not, defaults from `KButtonDefaults.colors()` ensure platform-friendly design.
-```
+```kotlin
+KButton(
+    modifier = Modifier
+        .fillMaxWidth(),
+    text = "Press Me",
+    onClick = {
+        // Your click logic here
+    }
+)
