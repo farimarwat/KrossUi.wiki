@@ -90,7 +90,16 @@ Creates a `KOutLinedButtonColors` instance with customizable values.
 
 ---
 
-## ✅ Usage Tip
+## ✅ Usage Example
 
-Use `KOutLinedButton` when you want to visually distinguish secondary actions or outline importance with a border. Customize `colors()` for brand theming across platforms.
-```
+```kotlin
+KOutLinedButton(
+    modifier = Modifier
+        .weight(0.5f),
+    text = "Help Me",
+    borderWidth = 2.0,
+    onClick = {
+        // Your click logic here
+    }
+)
+
