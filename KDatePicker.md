@@ -63,8 +63,34 @@ Returns a `KDatePickerColors` instance with optional overrides.
 
 ---
 
-## ✅ Usage Tip
+## ✅ Usage Example
 
-- Set `show = true` to present the date picker.
-- Use `onDateSelected` to receive the selected timestamp.
-- Customize colors with `KDatePickerDefaults.colors(...)` for consistent theming.
+```kotlin
+var showDatePicker by remember { mutableStateOf(false) }
+var currentDate by remember { mutableStateOf("") }
+
+KButton(
+    modifier = Modifier.fillMaxWidth(),
+    text = "Show Date Picker",
+    onClick = {
+        showDatePicker = true
+    }
+)
+
+if (showDatePicker) {
+    KDatePicker(
+        show = showDatePicker,
+        initialDate = Clock.System.now().toEpochMilliseconds(),
+        colors = KDatePickerDefaults.colors(
+            containerColor = PlatformColors.systemBackground
+        ),
+        onDismiss = {
+            showDatePicker = false
+        },
+        onDateSelected = {
+            showDatePicker = false
+            currentDate = formatDateFromMillis(it)
+        }
+    )
+}
+
