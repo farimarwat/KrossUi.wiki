@@ -67,12 +67,20 @@ Returns a `KSliderColors` instance with the specified or default values.
 ## ✅ Usage Example
 
 ```kotlin
+var sliderValue by remember { mutableStateOf(0.5f) }
+
 KSlider(
-    value = 0.5f,
-    minValue = 0f,
-    maxValue = 1f,
-    colors = KSliderDefaults.colors(),
-    onValueChanged = { newValue ->
-        println("Selected value: $newValue")
+    modifier = Modifier.fillMaxWidth(),
+    value = sliderValue,
+    onValueChanged = {
+        sliderValue = it
+        println("Slider Value: $it")
     }
 )
+```
+
+> 🔹 **Note:**  
+> - `value` must be a `Float` between `0f` and `1f`.  
+> - `onValueChanged` provides live updates when the user slides.  
+> - Looks and behaves natively on both **Android** and **iOS**.
+
