@@ -60,11 +60,19 @@ Returns a `KSwitchColors` instance with the specified or default values.
 ## ✅ Usage Example
 
 ```kotlin
+var switchState by remember { mutableStateOf(true) }
+
 KSwitch(
-    checked = true,
-    onCheckedChange = { isChecked ->
-        println("Switch state: $isChecked")
-    },
-    colors = KSwitchDefaults.colors(),
-    isEnabled = true
+    checked = switchState,
+    onCheckedChange = {
+        switchState = it
+        println("Switch is now: $it")
+    }
 )
+```
+
+> 🔹 **Note:**  
+> - `checked` represents the current ON/OFF state of the switch.  
+> - `onCheckedChange` is triggered whenever the user toggles the switch.  
+> - Renders as a native **Switch** on Android and a **Toggle** on iOS.
+
