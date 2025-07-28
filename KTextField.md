@@ -63,8 +63,30 @@ Returns a `KTextFieldColors` instance with optional custom overrides.
 
 ---
 
-## ✅ Usage Tip
+## ✅ Usage Example
 
-- Use `modifier.fillMaxWidth()` to make it expand across the screen width.
-- Apply padding for better spacing.
-- Change colors using `KTextFieldDefaults.colors(...)` to match your app theme.
+```kotlin
+var textValue by remember { mutableStateOf("") }
+
+KTextField(
+    modifier = Modifier.fillMaxWidth(),
+    value = textValue,
+    onValueChange = {
+        textValue = it
+        println("Input: $it")
+    },
+    cornerRadius = 8.0,
+    borderWidth = 1,
+    padding = KPadding.horizontal(12.0),
+    colors = KTextFieldDefaults.colors(
+        focusedBackgroundColor = Color.LightGray
+    )
+)
+```
+
+> 🔹 **Note:**  
+> - `value` holds the current input text.  
+> - `onValueChange` updates as the user types.  
+> - `cornerRadius`, `borderWidth`, and `padding` allow full customization.  
+> - Use `KTextFieldDefaults.colors(...)` to style focus/background.  
+> - Adapts to native input styles on **Android** and **iOS**.
