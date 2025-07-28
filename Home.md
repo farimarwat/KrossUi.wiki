@@ -37,6 +37,3 @@ Welcome to the KrossUi wiki!
 
 ---
 
-## 📄 License
-
-KrossUI is released under the [MIT License](../LICENSE).
