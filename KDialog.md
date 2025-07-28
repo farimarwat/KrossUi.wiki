@@ -32,8 +32,33 @@ Displays a modal alert dialog with a title, message, and optional confirm/cancel
 
 ---
 
-## ✅ Usage Tip
+## ✅ Usage Example
+```kotlin
+var showDialog by remember { mutableStateOf(false) }
+var textValue by remember { mutableStateOf("This is the dialog message.") }
 
-- To make the dialog appear, set `show = true`.
-- If `cancelText` is `null`, the cancel button won’t be shown.
-- Use `onDismiss` to handle outside-tap dismissals or back press.
+KButton(
+    modifier = Modifier.fillMaxWidth(),
+    text = "Show Dialog",
+    onClick = {
+        showDialog = true
+    }
+)
+
+KDialog(
+    show = showDialog,
+    title = "My Dialog",
+    message = textValue,
+    confirmText = "OK",
+    cancelText = "Close",
+    onConfirm = {
+        showDialog = false
+    },
+    onCancel = {
+        showDialog = false
+    }
+)
+
+```
+
+
