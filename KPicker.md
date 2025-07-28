@@ -57,9 +57,20 @@ Returns a `KPickerColors` instance with the provided or default values.
 ## ✅ Usage Example
 
 ```kotlin
+val fruits = listOf("Apple", "Mango", "Grapes", "Pineapple", "Banana")
+
 KPicker(
-    items = listOf("Option A", "Option B", "Option C"),
-    onItemSelected = { selected -> println("Selected: $selected") }
+    modifier = Modifier.fillMaxWidth(),
+    items = fruits,
+    onItemPicked = { selectedItem ->
+        println("Picked: $selectedItem")
+    }
 )
 ```
+
+> 🔹 **Note:**  
+> - `items` is a list of strings to display in the picker.  
+> - `onItemPicked` returns the selected item as a string.  
+> - Picker adapts natively: shows a spinner on Android and wheel picker on iOS.
+
 
