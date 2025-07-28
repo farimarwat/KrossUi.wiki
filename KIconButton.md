@@ -58,10 +58,24 @@ Default values used by `KIconButton`.
 
 ---
 
-## ✅ Usage Tip
+## ✅ Usage Example
 
-- Use `androidIcon` for Android and `iosIcon` for iOS – only one is used per platform.
-- If `title` is `null`, only the icon is shown.
-- Button will automatically style itself as disabled when `isEnabled = false`.
+```kotlin
+KIconButton(
+    modifier = Modifier
+        .fillMaxWidth(),
+    title = "Favourite",
+    iosIcon = "star.fill", // ✅ Use SF Symbols on iOS
+    androidIcon = Res.drawable.ic_star, // ✅ Use drawables for Android
+    onClick = {
+        println("Icon Button Pressed")
+    }
+)
+```
+
+> 🔹 **Note:**  
+> - On **iOS**, always use a valid **SF Symbol** (e.g., `"star.fill"`).  
+> - On **Android**, provide a proper **drawable resource** (e.g., `Res.drawable.ic_star`).
+
 
 ---
