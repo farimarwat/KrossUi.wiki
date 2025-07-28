@@ -77,20 +77,30 @@ KButton(
     }
 )
 
-if (showDatePicker) {
-    KDatePicker(
-        show = showDatePicker,
-        initialDate = Clock.System.now().toEpochMilliseconds(),
-        colors = KDatePickerDefaults.colors(
-            containerColor = PlatformColors.systemBackground
-        ),
-        onDismiss = {
-            showDatePicker = false
-        },
-        onDateSelected = {
-            showDatePicker = false
-            currentDate = formatDateFromMillis(it)
-        }
-    )
-}
+var showDatePicker by remember { mutableStateOf(false) }
+var currentDate by remember { mutableStateOf("") }
+
+KButton(
+    modifier = Modifier.fillMaxWidth(),
+    text = "Show Date Picker",
+    onClick = {
+        showDatePicker = true
+    }
+)
+
+KDatePicker(
+    show = showDatePicker,
+    initialDate = Clock.System.now().toEpochMilliseconds(),
+    colors = KDatePickerDefaults.colors(
+        containerColor = PlatformColors.systemBackground
+    ),
+    onDismiss = {
+        showDatePicker = false
+    },
+    onDateSelected = {
+        showDatePicker = false
+        currentDate = formatDateFromMillis(it)
+    }
+)
+
 
