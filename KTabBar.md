@@ -1,115 +1,96 @@
-# 🧭 `KTabBar` Component Documentation
+# 📘 `KTabBar`
 
-A multiplatform (Android + iOS) composable tab bar for navigation between views.
+A cross-platform bottom navigation bar.
 
 ---
 
 ## 🔹 Overview
 
-| Element   | Type        | Description                            |
-|-----------|-------------|----------------------------------------|
-| `KTabBar` | Composable  | A customizable horizontal tab bar.     |
+| Element | Type | Description |
+|---|---|---|
+| `KTabBar` | Composable | Bottom navigation bar. |
+| `KTabBarColors` | Data class | Colors of a `KTabBar`. |
+| `KTabItem` | Data class | One tab. |
 
 ---
 
-## 🧩 `KTabBar`
+## 🧩 KTabBar
 
-**Definition**:  
-A composable tab bar that allows users to switch between different views using tabs. Fully customizable in terms of colors and icons.
+**Definition**: A bottom tab bar that renders the native control on each platform.
 
 ### Parameters
 
-| Parameter       | Type                    | Default                      | Description                                                        |
-|------------------|-------------------------|------------------------------|--------------------------------------------------------------------|
-| `modifier`       | `Modifier`              | `Modifier`                   | Modifier for layout and styling.                                   |
-| `tabs`           | `List<KTabItem>`        | –                            | List of tab items to be displayed.                                 |
-| `selectedIndex`  | `Int`                   | –                            | Index of the currently selected tab.                               |
-| `onTabClick`     | `(Int) -> Unit`         | –                            | Callback triggered when a tab is clicked.                          |
-| `colors`         | `KTabBarColors`         | `KTabBarDefaults.colors()`   | Colors for background and selected/unselected content.             |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `tabs` | `List<KTabItem>` | — | Tabs to show. |
+| `selectedIndex` | `Int` | — | Index of the selected tab. |
+| `onTabClick` | `(Int) -> Unit` | — | Called with the tapped tab's index. |
+| `modifier` | `Modifier` | `Modifier` | Modifier applied to the bar (fills the width). |
+| `colors` | `KTabBarColors` | `KTabBarDefaults.colors()` | Bar colors. |
 
 ---
 
-## 🧱 `KTabItem`
+## 📄 KTabItem
 
-Represents a single tab item with a title and platform-specific icons.
-
-| Property     | Type              | Description                             |
-|--------------|-------------------|-----------------------------------------|
-| `title`      | `String`          | Text label for the tab.                 |
-| `androidIcon`| `DrawableResource`| Icon resource for Android.              |
-| `iosIcon`    | `String`          | System icon name for iOS.               |
+| Property | Type | Description |
+|---|---|---|
+| `title` | `String` | Tab label. |
+| `androidIcon` | `DrawableResource` | Icon on Android. |
+| `iosIcon` | `String` | SF Symbol on iOS. |
 
 ---
 
-## 🎨 `KTabBarColors`
+## 🎨 KTabBarColors
 
-Defines color configuration for the tab bar.
+Colors of a `KTabBar`.
 
-| Property                | Type    | Description                                       |
-|-------------------------|---------|---------------------------------------------------|
-| `backgroundColor`       | `Color` | Background color of the tab bar.                 |
-| `selectedContentColor`  | `Color` | Color of content (text/icon) for selected tab.   |
-| `unselectedContentColor`| `Color` | Color of content (text/icon) for unselected tabs.|
+### Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `containerColor` | `Color` | Bar background (Android, and iOS before 26). |
+| `selectedContentColor` | `Color` | Selected tab icon/label. |
+| `unselectedContentColor` | `Color` | Other tabs' icon/label. |
 
 ---
 
-## ⚙️ `KTabBarDefaults`
+## 📱 Platform behavior
 
-Provides default color configurations for the tab bar.
+| Platform | Renders as |
+|---|---|
+| Android | Material 3 `NavigationBar`. |
+| iOS 26+ | Native floating **Liquid Glass** `UITabBar`. |
+| iOS before 26 | Native `UITabBar`. |
 
-### `colors(...)`
+> Planned (GitHub issue #1): a clearer bottom-navigation name and a separate top-tabs component.
 
-| Parameter                | Type    | Default Value              | Description                                        |
-|--------------------------|---------|-----------------------------|----------------------------------------------------|
-| `backgroundColor`        | `Color` | `PlatformColors.systemBackground` | Background of the tab bar.                     |
-| `selectedContentColor`   | `Color` | `PlatformColors.systemBlue`       | Color of selected tab content.                 |
-| `unselectedContentColor` | `Color` | `PlatformColors.systemGray`       | Color of unselected tab content.               |
+---
 
-Returns a `KTabBarColors` instance with specified or default values.
+## ♿ Accessibility
+
+Read from each tab's `title`.
 
 ---
 
 ## ✅ Usage Example
 
 ```kotlin
-var selectedTabIndex by remember { mutableStateOf(0) }
+var tab by rememberSaveable { mutableStateOf(0) }
 
-val tabs = listOf(
-    KTabItem(
-        title = "Home",
-        androidIcon = Res.drawable.ic_home, // ✅ Android drawable
-        iosIcon = "house.fill" // ✅ SF Symbol
-    ),
-    KTabItem(
-        title = "Favourite",
-        androidIcon = Res.drawable.ic_star,
-        iosIcon = "star.fill"
-    ),
-    KTabItem(
-        title = "Settings",
-        androidIcon = Res.drawable.ic_settings,
-        iosIcon = "gearshape.fill"
-    )
-)
-
-KTabBar(
-    modifier = Modifier.fillMaxWidth(),
-    tabs = tabs,
-    selectedIndex = selectedTabIndex,
-    onTabClick = { index ->
-        selectedTabIndex = index
-        println("Selected Tab Index: $index")
-    },
-    colors = KTabBarDefaults.colors(
-        selectedContentColor = PlatformColors.systemRed,
-        unselectedContentColor = PlatformColors.systemGray
-    )
-)
+Scaffold(
+    bottomBar = {
+        KTabBar(
+            tabs = listOf(
+                KTabItem("Home", Res.drawable.ic_home, "house.fill"),
+                KTabItem("Settings", Res.drawable.ic_settings, "gearshape.fill")
+            ),
+            selectedIndex = tab,
+            onTabClick = { tab = it }
+        )
+    }
+) { /* content */ }
 ```
 
-> 🔹 **Note:**  
-> - `KTabItem` defines each tab with a `title`, `iosIcon` (SF Symbol), and `androidIcon` (drawable).  
-> - `selectedIndex` keeps track of the active tab.  
-> - Use `KTabBarDefaults.colors(...)` to customize selected/unselected colors.  
-> - Works natively across **Android** and **iOS** with appropriate icons.
+---
 
+← [Back to Home](Home)

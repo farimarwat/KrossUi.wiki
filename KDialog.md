@@ -1,64 +1,68 @@
-# 🗨️ `KDialog` Component Documentation
+# 📘 `KDialog`
 
-A platform-aware dialog component for Kotlin Multiplatform apps, providing a standard alert dialog interface with customizable title, message, and actions.
+A cross-platform native alert dialog.
 
 ---
 
 ## 🔹 Overview
 
-| Element     | Type        | Description                                  |
-|-------------|-------------|----------------------------------------------|
-| `KDialog`   | Composable  | Shows a modal dialog with confirm/cancel.    |
+| Element | Type | Description |
+|---|---|---|
+| `KDialog` | Composable | Alert / confirmation dialog. |
 
 ---
 
 ## 🧩 KDialog
 
-**Definition**:  
-Displays a modal alert dialog with a title, message, and optional confirm/cancel buttons.
+**Definition**: A native alert dialog with a title, a message, a confirm button and an optional cancel button.
 
 ### Parameters
 
-| Parameter     | Type         | Default       | Description                                               |
-|---------------|--------------|---------------|-----------------------------------------------------------|
-| `show`        | `Boolean`    | –             | Whether the dialog is visible.                            |
-| `title`       | `String`     | –             | Title text displayed at the top of the dialog.            |
-| `message`     | `String`     | –             | Main message body of the dialog.                          |
-| `confirmText` | `String`     | `"OK"`        | Text for the confirm action button.                       |
-| `cancelText`  | `String?`    | `null`        | Optional text for the cancel button (null = no cancel).   |
-| `onConfirm`   | `() -> Unit` | –             | Callback invoked when the confirm button is clicked.      |
-| `onCancel`    | `() -> Unit` | `{}`          | Callback for cancel button click (if provided).           |
-| `onDismiss`   | `() -> Unit` | `{}`          | Callback when the dialog is dismissed (outside tap, etc). |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `show` | `Boolean` | — | Whether the dialog is visible. |
+| `title` | `String` | — | Dialog title. |
+| `message` | `String` | — | Dialog message. |
+| `onConfirm` | `() -> Unit` | — | Called when the confirm button is tapped. |
+| `confirmText` | `String` | `"OK"` | Confirm button label. |
+| `cancelText` | `String?` | `null` | Cancel button label; `null` hides the button. |
+| `onCancel` | `() -> Unit` | `{}` | Called when the cancel button is tapped. |
+| `onDismiss` | `() -> Unit` | `{}` | Called when the dialog closes (on iOS also after confirm/cancel). |
+
+---
+
+## 📱 Platform behavior
+
+| Platform | Renders as |
+|---|---|
+| Android | Material 3 `AlertDialog`. |
+| iOS | Native `UIAlertController` (presented over the top-most screen). |
+
+---
+
+## ♿ Accessibility
+
+Native dialogs are fully accessible; nothing extra needed.
 
 ---
 
 ## ✅ Usage Example
-```kotlin
-var showDialog by remember { mutableStateOf(false) }
-var textValue by remember { mutableStateOf("This is the dialog message.") }
 
-KButton(
-    modifier = Modifier.fillMaxWidth(),
-    text = "Show Dialog",
-    onClick = {
-        showDialog = true
-    }
-)
+```kotlin
+var show by remember { mutableStateOf(false) }
 
 KDialog(
-    show = showDialog,
-    title = "My Dialog",
-    message = textValue,
-    confirmText = "OK",
-    cancelText = "Close",
-    onConfirm = {
-        showDialog = false
-    },
-    onCancel = {
-        showDialog = false
-    }
+    show = show,
+    title = "Delete item?",
+    message = "This cannot be undone.",
+    onConfirm = { delete(); show = false },
+    confirmText = "Delete",
+    cancelText = "Cancel",
+    onCancel = { show = false },
+    onDismiss = { show = false }
 )
-
 ```
 
+---
 
+← [Back to Home](Home)

@@ -1,86 +1,94 @@
-# 🎚️ `KSlider` Component Documentation
+# 📘 `KSlider`
 
-A multiplatform (Android + iOS) customizable slider component for value selection within a defined range.
+A cross-platform slider.
 
 ---
 
 ## 🔹 Overview
 
-| Element  | Type        | Description                                      |
-|----------|-------------|--------------------------------------------------|
-| `KSlider`| Composable  | A horizontal slider to select a float value.     |
+| Element | Type | Description |
+|---|---|---|
+| `KSlider` | Composable | Slider for a value within a range. |
+| `KSliderColors` | Data class | Colors of a `KSlider`. |
 
 ---
 
-## 🧩 `KSlider`
+## 🧩 KSlider
 
-**Definition**:  
-A composable horizontal slider component that allows users to select a floating-point value between a minimum and maximum. It supports customization of colors and a callback for value changes.
+**Definition**: A slider that renders the native control on each platform.
 
 ### Parameters
 
-| Parameter        | Type              | Default                          | Description                                                      |
-|------------------|-------------------|----------------------------------|------------------------------------------------------------------|
-| `modifier`       | `Modifier`        | `Modifier`                       | Modifier for layout and styling.                                |
-| `value`          | `Float`           | `0f`                             | Current slider value.                                            |
-| `minValue`       | `Float`           | `0f`                             | Minimum allowed value.                                           |
-| `maxValue`       | `Float`           | `1f`                             | Maximum allowed value.                                           |
-| `colors`         | `KSliderColors`   | `KSliderDefaults.colors()`       | Colors for active/inactive tracks and thumb.                    |
-| `onValueChanged` | `(Float) -> Unit` | `{}`                             | Callback triggered when the slider value changes.               |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `value` | `Float` | — | The current value, within `valueRange`. |
+| `onValueChange` | `(Float) -> Unit` | — | Called while the user drags. |
+| `modifier` | `Modifier` | `Modifier` | Modifier applied to the slider (fills the width by default). |
+| `enabled` | `Boolean` | `true` | Whether the slider can be dragged. |
+| `contentDescription` | `String?` | `null` | Screen-reader label: what the slider controls. |
+| `valueRange` | `ClosedFloatingPointRange<Float>` | `0f..1f` | Selectable range. |
+| `steps` | `Int` | `0` | Discrete values between the ends (`0` = continuous). |
+| `onValueChangeFinished` | `(() -> Unit)?` | `null` | Called when the user releases the slider. |
+| `colors` | `KSliderColors` | `KSliderDefaults.colors()` | Slider colors. |
 
 ---
 
-## 🎨 `KSliderColors`
+## 🎨 KSliderColors
 
-Defines the color configuration for the slider component.
+Colors of a `KSlider`.
 
-| Property                   | Type    | Description                                             |
-|----------------------------|---------|---------------------------------------------------------|
-| `activeTrackColor`         | `Color` | Color of the filled (active) part of the slider track. |
-| `inactiveTrackColor`       | `Color` | Color of the unfilled (inactive) part of the track.    |
-| `thumbColor`               | `Color` | Color of the slider thumb.                             |
-| `disabledActiveTrackColor` | `Color` | Color when active track is disabled.                   |
-| `disabledInactiveTrackColor`| `Color`| Color when inactive track is disabled.                 |
-| `disabledThumbColor`       | `Color` | Color of the thumb when disabled.                      |
+### Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `activeTrackColor` | `Color` | Track left of the thumb. |
+| `inactiveTrackColor` | `Color` | Track right of the thumb. |
+| `thumbColor` | `Color` | Thumb color. |
+| `disabledActiveTrackColor` | `Color` | Active track when disabled (Android). |
+| `disabledInactiveTrackColor` | `Color` | Inactive track when disabled (Android). |
+| `disabledThumbColor` | `Color` | Thumb when disabled (Android). |
 
 ---
 
-## ⚙️ `KSliderDefaults`
+## 📱 Platform behavior
 
-Provides default values and configuration for `KSlider`.
+| Platform | Renders as |
+|---|---|
+| Android | Material 3 `Slider`. |
+| iOS | Native `UISlider` (KrossUI snaps to `steps`, which UISlider does not support). |
 
-### `colors(...)`
+---
 
-| Parameter                   | Type    | Default Value                 | Description                                                 |
-|-----------------------------|---------|-------------------------------|-------------------------------------------------------------|
-| `activeTrackColor`          | `Color` | `PlatformColors.systemBlue`  | Color of the filled part of the track.                     |
-| `inactiveTrackColor`        | `Color` | `PlatformColors.systemGray`  | Color of the empty part of the track.                      |
-| `thumbColor`                | `Color` | `Color.White`                | Color of the draggable thumb.                              |
-| `disabledActiveTrackColor`  | `Color` | `activeTrackColor.copy(...)` | Dimmed color for disabled active track.                    |
-| `disabledInactiveTrackColor`| `Color` | `inactiveTrackColor.copy(...)`| Dimmed color for disabled inactive track.                  |
-| `disabledThumbColor`        | `Color` | `thumbColor.copy(...)`       | Dimmed color for the thumb when disabled.                  |
+## ♿ Accessibility
 
-Returns a `KSliderColors` instance with the specified or default values.
+Give `contentDescription` (e.g. "Volume"); users adjust it with swipe up/down.
 
 ---
 
 ## ✅ Usage Example
 
 ```kotlin
-var sliderValue by remember { mutableStateOf(0.5f) }
+var volume by rememberSaveable { mutableStateOf(0.5f) }
 
 KSlider(
-    modifier = Modifier.fillMaxWidth(),
-    value = sliderValue,
-    onValueChanged = {
-        sliderValue = it
-        println("Slider Value: $it")
-    }
+    value = volume,
+    onValueChange = { volume = it },
+    contentDescription = "Volume"
 )
 ```
 
-> 🔹 **Note:**  
-> - `value` must be a `Float` between `0f` and `1f`.  
-> - `onValueChanged` provides live updates when the user slides.  
-> - Looks and behaves natively on both **Android** and **iOS**.
+**Steps**
 
+```kotlin
+KSlider(
+    value = rating,
+    onValueChange = { rating = it },
+    valueRange = 0f..100f,
+    steps = 4, // 0, 20, 40, 60, 80, 100
+    onValueChangeFinished = { save(rating) }
+)
+```
+
+---
+
+← [Back to Home](Home)

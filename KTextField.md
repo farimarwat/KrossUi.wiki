@@ -1,92 +1,132 @@
-# ✏️ `KTextField` Component Documentation
+# 📘 `KTextField`
 
-A simple and customizable cross-platform text field component for Kotlin Multiplatform projects.
+A cross-platform text input that renders the native control on each platform.
 
 ---
 
 ## 🔹 Overview
 
-| Element        | Type        | Description                                                  |
-|----------------|-------------|--------------------------------------------------------------|
-| `KTextField`   | Composable  | Renders a cross-platform text input field.                  |
-| `KTextFieldColors` | Data Class | Holds color settings for the text field.               |
-| `KTextFieldDefaults` | Object | Provides default color configurations.                  |
+| Element | Type | Description |
+|---|---|---|
+| `KTextField` | Composable | Single-line text input (multi-line on Android). |
+| `KTextFieldColors` | Data class | Colors of a `KTextField` / `KSecureField`. |
+| `KTextFieldDefaults` | Object | Default values: every value is *unspecified* = native look. |
 
 ---
 
 ## 🧩 KTextField
 
-**Definition**:  
-A composable text input field that adapts to both Android and iOS, with styling and placeholder support.
+**Definition**: A text input that renders the native control on each platform.
 
 ### Parameters
 
-| Parameter       | Type                    | Description                                                   |
-|----------------|-------------------------|---------------------------------------------------------------|
-| `modifier`      | `Modifier`              | Modifier to style layout.                                     |
-| `value`         | `String`                | Current text input value.                                     |
-| `onValueChange` | `(String) -> Unit`      | Callback for handling text changes.                           |
-| `placeholder`   | `String`                | Placeholder text when input is empty.                         |
-| `colors`        | `KTextFieldColors`      | Color configuration for background, text, and border.         |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `value` | `String` | — | The current text. |
+| `onValueChange` | `(String) -> Unit` | — | Called with the new text when the user edits it. |
+| `modifier` | `Modifier` | `Modifier` | Modifier applied to the field. |
+| `enabled` | `Boolean` | `true` | Whether the field can be focused and edited. |
+| `readOnly` | `Boolean` | `false` | Text can be selected but not edited. |
+| `contentDescription` | `String?` | `null` | Screen-reader label (defaults to the placeholder). |
+| `placeholder` | `String` | `""` | Text shown when `value` is empty. |
+| `fontSize` | `TextUnit` | `TextUnit.Unspecified` | Text size (unspecified = native, scales with system text size). |
+| `maxLines` | `Int` | `1` | Maximum visible lines (Android; the iOS `UITextField` is single-line). |
+| `keyboardType` | `KeyboardType` | `KeyboardType.Text` | Keyboard shown while editing. For passwords use [KSecureField](KSecureField). |
+| `imeAction` | `ImeAction` | `ImeAction.Default` | Action key on the keyboard. |
+| `onImeAction` | `() -> Unit` | `{}` | Called when the action key is pressed. |
+| `contentPadding` | `PaddingValues?` | `null` | Space between border and text (`null` = native padding). |
+| `borderWidth` | `Dp` | `KTextFieldDefaults.BorderWidth` | Border width (unspecified = native). |
+| `cornerRadius` | `Dp` | `KTextFieldDefaults.CornerRadius` | Corner radius (unspecified = native). |
+| `colors` | `KTextFieldColors` | `KTextFieldDefaults.colors()` | Field colors. |
 
 ---
 
 ## 🎨 KTextFieldColors
 
-Defines the visual appearance of the text field component.
+Colors of a `KTextField` / `KSecureField`.
 
 ### Properties
 
-| Property         | Type    | Description                                |
-|------------------|---------|--------------------------------------------|
-| `background`     | `Color` | Background color of the text field.        |
-| `textColor`      | `Color` | Color of the input text.                   |
-| `placeholderColor` | `Color` | Color of the placeholder text.            |
-| `borderColor`    | `Color` | Border color of the text field.            |
+| Property | Type | Description |
+|---|---|---|
+| `textColor` | `Color` | Text color. |
+| `unfocusedBackgroundColor` | `Color` | Background when not focused. |
+| `focusedBackgroundColor` | `Color` | Background when focused. |
+| `placeholderColor` | `Color` | Placeholder color. |
+| `unfocusedBorderColor` | `Color` | Border when not focused. |
+| `focusedBorderColor` | `Color` | Border when focused. |
+| `disabledTextColor` | `Color` | Text color when disabled. |
+| `disabledBorderColor` | `Color` | Border when disabled. |
+| `readOnlyTextColor` | `Color` | Text color when read-only. |
 
 ---
 
 ## ⚙️ KTextFieldDefaults
 
-Provides a helper to create color configurations easily.
+Every default is **unspecified**: the platform draws its native look (your app's `MaterialTheme` on Android, the system appearance on iOS). Pass a value only to override it.
 
 ### 🎛️ colors(...)
 
-Returns a `KTextFieldColors` instance with optional custom overrides.
+Creates a `KTextFieldColors`. Every parameter defaults to `Color.Unspecified` (platform default).
 
-| Parameter         | Type    | Default Value         | Description                          |
-|------------------|---------|-----------------------|--------------------------------------|
-| `background`     | `Color` | Theme based           | Text field background color.         |
-| `textColor`      | `Color` | Theme based           | Text color.                          |
-| `placeholderColor` | `Color` | Gray                  | Color of the placeholder text.       |
-| `borderColor`    | `Color` | Light gray            | Border color.                        |
+| Parameter | Type | Default |
+|---|---|---|
+| `textColor` | `Color` | `Color.Unspecified` |
+| `unfocusedBackgroundColor` | `Color` | `Color.Unspecified` |
+| `focusedBackgroundColor` | `Color` | `Color.Unspecified` |
+| `placeholderColor` | `Color` | `Color.Unspecified` |
+| `unfocusedBorderColor` | `Color` | `Color.Unspecified` |
+| `focusedBorderColor` | `Color` | `Color.Unspecified` |
+| `disabledTextColor` | `Color` | `Color.Unspecified` |
+| `disabledBorderColor` | `Color` | `Color.Unspecified` |
+| `readOnlyTextColor` | `Color` | `Color.Unspecified` |
+
+### ➖ BorderWidth
+
+| Type | Value | Description |
+|---|---|---|
+| `Dp` | `Dp.Unspecified` | Native border. |
+
+### 🟦 CornerRadius
+
+| Type | Value | Description |
+|---|---|---|
+| `Dp` | `Dp.Unspecified` | Native shape. |
+
+---
+
+## 📱 Platform behavior
+
+| Platform | Renders as |
+|---|---|
+| Android | Material 3 **outlined text field** (Material's own decoration and container). |
+| iOS | Native `UITextField`: the standard rounded field, or a custom border when `borderWidth`, `cornerRadius` or a border color is set. |
+
+> Planned (GitHub issue #1): error state, label, supporting text, leading/trailing icons.
+
+---
+
+## ♿ Accessibility
+
+Read from the placeholder and text; give `contentDescription` for a more specific label.
 
 ---
 
 ## ✅ Usage Example
 
 ```kotlin
-var textValue by remember { mutableStateOf("") }
+var name by rememberSaveable { mutableStateOf("") }
 
 KTextField(
+    value = name,
+    onValueChange = { name = it },
     modifier = Modifier.fillMaxWidth(),
-    value = textValue,
-    onValueChange = {
-        textValue = it
-        println("Input: $it")
-    },
-    cornerRadius = 8.0,
-    borderWidth = 1,
-    padding = KPadding.horizontal(12.0),
-    colors = KTextFieldDefaults.colors(
-        focusedBackgroundColor = Color.LightGray
-    )
+    placeholder = "Name",
+    imeAction = ImeAction.Done,
+    onImeAction = { /* submit */ }
 )
 ```
 
-> 🔹 **Note:**  
-> - `value` holds the current input text.  
-> - `onValueChange` updates as the user types.  
-> - `cornerRadius`, `borderWidth`, and `padding` allow full customization.  
-> - Use `KTextFieldDefaults.colors(...)` to style focus/background.  
-> - Adapts to native input styles on **Android** and **iOS**.
+---
+
+← [Back to Home](Home)

@@ -1,72 +1,87 @@
-# 🔽 `KProgressIndicator` Component Documentation
+# 📘 `KProgressIndicator`
 
-A multiplatform (Android + iOS) circular progress indicator for showing loading states.
+A cross-platform indeterminate (spinning) progress indicator.
 
 ---
 
 ## 🔹 Overview
 
-| Element              | Type        | Description                                           |
-|----------------------|-------------|-------------------------------------------------------|
-| `KProgressIndicator` | Composable  | Circular loading spinner for showing ongoing tasks.  |
+| Element | Type | Description |
+|---|---|---|
+| `KProgressIndicator` | Composable | Loading spinner. |
+| `KProgressIndicatorColors` | Data class | Color of a `KProgressIndicator`. |
+| `KProgressIndicatorDefaults` | Object | Default values: every value is *unspecified* = native look. |
 
 ---
 
 ## 🧩 KProgressIndicator
 
-**Definition**:  
-Displays a platform-adaptive circular spinner indicating that a task is in progress. Commonly used for loading screens or long-running operations.
+**Definition**: An indeterminate progress indicator that renders the native control on each platform.
 
 ### Parameters
 
-| Parameter   | Type     | Default                                 | Description                                                  |
-|------------|----------|------------------------------------------|--------------------------------------------------------------|
-| `size`     | `Double` | `KProgressIndicatorDefaults.DefaultSize` | Diameter of the indicator (in dp).                          |
-| `color`    | `Color`  | `KProgressIndicatorDefaults.colors().color` | Color of the spinner.                                       |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `modifier` | `Modifier` | `Modifier` | Modifier applied to the indicator. |
+| `contentDescription` | `String?` | `null` | Screen-reader label, e.g. "Loading". |
+| `size` | `Dp` | `KProgressIndicatorDefaults.Size` | Diameter (unspecified = native size). |
+| `color` | `Color` | `KProgressIndicatorDefaults.colors().color` | Spinner color (unspecified = native). |
 
 ---
 
-## 🎨 `KProgressIndicatorColors`
+## 🎨 KProgressIndicatorColors
 
-Defines the color configuration for the progress indicator.
+Color of a `KProgressIndicator`.
 
-| Property | Type    | Description                      |
-|----------|---------|----------------------------------|
-| `color`  | `Color` | Color used to draw the spinner.  |
+### Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `color` | `Color` | Spinner color. |
 
 ---
 
-## ⚙️ `KProgressIndicatorDefaults`
+## ⚙️ KProgressIndicatorDefaults
 
-Provides default values and configuration for `KProgressIndicator`.
+Every default is **unspecified**: the platform draws its native look (your app's `MaterialTheme` on Android, the system appearance on iOS). Pass a value only to override it.
 
-### `colors(...)`
+### 🎛️ colors(...)
 
-| Parameter | Type    | Default Value         | Description                        |
-|-----------|---------|-----------------------|------------------------------------|
-| `color`   | `Color` | `PlatformColors.systemBlue` | Color for the progress indicator.  |
+Creates a `KProgressIndicatorColors`. Every parameter defaults to `Color.Unspecified` (platform default).
 
-Returns a `KProgressIndicatorColors` instance with the provided or default value.
+| Parameter | Type | Default |
+|---|---|---|
+| `color` | `Color` | `Color.Unspecified` |
 
-### `DefaultSize`
+### 📏 Size
 
-| Property      | Type     | Value |
-|---------------|----------|-------|
-| `DefaultSize` | `Double` | `36.0` |
+| Type | Value | Description |
+|---|---|---|
+| `Dp` | `Dp.Unspecified` | Native size. |
 
-Specifies the default diameter of the progress indicator in dp.
+---
+
+## 📱 Platform behavior
+
+| Platform | Renders as |
+|---|---|
+| Android | Material 3 `CircularProgressIndicator`. |
+| iOS | Native `UIActivityIndicatorView` (scaled when `size` is set). |
+
+---
+
+## ♿ Accessibility
+
+iOS reads "In progress" by default; give `contentDescription` to say what is loading.
 
 ---
 
 ## ✅ Usage Example
 
 ```kotlin
-KProgressIndicator(
-    size = 50.0
-)
+KProgressIndicator(contentDescription = "Loading")
 ```
 
-> 🔹 **Note:**  
-> - `size` defines the width and height of the circular progress indicator in **dp**.  
-> - This component shows an **indeterminate spinner** that works consistently on **both Android and iOS**.
+---
 
+← [Back to Home](Home)

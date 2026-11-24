@@ -1,106 +1,82 @@
-# 📅 `KDatePicker` Component Documentation
+# 📘 `KDatePicker`
 
-A customizable, cross-platform date picker component for Kotlin Multiplatform apps, designed to work seamlessly on Android and iOS.
+A cross-platform date picker dialog using `kotlinx.datetime.LocalDate`.
 
 ---
 
 ## 🔹 Overview
 
-| Element             | Type        | Description                                                   |
-|---------------------|-------------|---------------------------------------------------------------|
-| `KDatePicker`       | Composable  | Shows a modal date picker dialog.                             |
-| `KDatePickerColors` | Data Class  | Holds color settings for the date picker.                     |
-| `KDatePickerDefaults` | Object    | Provides default color configurations.                        |
+| Element | Type | Description |
+|---|---|---|
+| `KDatePicker` | Composable | Native date picker in a dialog. |
+| `KDatePickerColors` | Data class | Colors of a `KDatePicker`. |
 
 ---
 
 ## 🧩 KDatePicker
 
-**Definition**:  
-A composable function that displays a platform-specific date picker dialog.
+**Definition**: A native date picker shown in a dialog. Dates are calendar dates (`LocalDate`), so the picked day is the same on every device and time zone.
 
 ### Parameters
 
-| Parameter         | Type                     | Description                                                   |
-|------------------|--------------------------|---------------------------------------------------------------|
-| `show`           | `Boolean`                | Whether the date picker dialog is currently visible.          |
-| `initialDate`    | `Long`                   | The initial date to display, in milliseconds since epoch.     |
-| `colors`         | `KDatePickerColors`      | Color configuration for dialog container, content, and footer.|
-| `onDismiss`      | `() -> Unit`             | Callback when the dialog is dismissed.                        |
-| `onDateSelected` | `(Long) -> Unit`         | Callback with the selected date in milliseconds.              |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `show` | `Boolean` | — | Whether the picker is visible. |
+| `onDateSelected` | `(LocalDate) -> Unit` | — | Called with the chosen date when the user confirms. |
+| `onDismiss` | `() -> Unit` | `{}` | Called when dismissed without choosing. |
+| `initialDate` | `LocalDate?` | `null` | Date selected when the picker opens (`null` = today). |
+| `colors` | `KDatePickerColors` | `KDatePickerDefaults.colors()` | Picker colors. |
 
 ---
 
 ## 🎨 KDatePickerColors
 
-Defines the color styling of the date picker dialog.
+Colors of a `KDatePicker`.
 
 ### Properties
 
-| Property              | Type    | Description                                   |
-|-----------------------|---------|-----------------------------------------------|
-| `containerColor`      | `Color` | Color of the dialog's main background.        |
-| `contentColor`        | `Color` | Color used for text and date content.         |
-| `footerContainerColor`| `Color` | Background color of the footer area.          |
-| `footerContentColor`  | `Color` | Text/icon color used in the footer actions.   |
+| Property | Type | Description |
+|---|---|---|
+| `containerColor` | `Color` | Dialog / picker background. |
+| `contentColor` | `Color` | Day text color (Android). |
+| `footerContainerColor` | `Color` | Footer background (iOS; Android buttons sit in the dialog). |
+| `footerContentColor` | `Color` | Cancel / Done button color. |
 
 ---
 
-## ⚙️ KDatePickerDefaults
+## 📱 Platform behavior
 
-Provides default styling options.
+| Platform | Renders as |
+|---|---|
+| Android | Material 3 `DatePicker` in Material's `DatePickerDialog`. |
+| iOS | Native wheel `UIDatePicker` with Cancel / Done. |
 
-### 🎛️ colors(...)
+> Requires `kotlinx-datetime` (included by KrossUI as an `api` dependency). Planned: `KTimePicker`, `KDateTimePicker` (GitHub issue #1).
 
-Returns a `KDatePickerColors` instance with optional overrides.
+---
 
-| Parameter              | Type    | Default Value                      | Description                             |
-|------------------------|---------|------------------------------------|-----------------------------------------|
-| `containerColor`       | `Color` | `PlatformColors.systemBackground`  | Background color of the picker dialog.  |
-| `contentColor`         | `Color` | `PlatformColors.systemBlue`        | Text/date highlight color.              |
-| `footerContainerColor` | `Color` | `PlatformColors.systemGray.copy(alpha = 0.5f)` | Footer background.       |
-| `footerContentColor`   | `Color` | `PlatformColors.systemBlue`        | Footer action text/icon color.          |
+## ♿ Accessibility
+
+Native pickers are fully accessible; nothing extra needed.
 
 ---
 
 ## ✅ Usage Example
 
 ```kotlin
-var showDatePicker by remember { mutableStateOf(false) }
-var currentDate by remember { mutableStateOf("") }
+var show by remember { mutableStateOf(false) }
+var date by rememberSaveable { mutableStateOf<LocalDate?>(null) }
 
-KButton(
-    modifier = Modifier.fillMaxWidth(),
-    text = "Show Date Picker",
-    onClick = {
-        showDatePicker = true
-    }
-)
-
-var showDatePicker by remember { mutableStateOf(false) }
-var currentDate by remember { mutableStateOf("") }
-
-KButton(
-    modifier = Modifier.fillMaxWidth(),
-    text = "Show Date Picker",
-    onClick = {
-        showDatePicker = true
-    }
-)
+KButton(text = "Pick a date", onClick = { show = true })
 
 KDatePicker(
-    show = showDatePicker,
-    initialDate = Clock.System.now().toEpochMilliseconds(),
-    colors = KDatePickerDefaults.colors(
-        containerColor = PlatformColors.systemBackground
-    ),
-    onDismiss = {
-        showDatePicker = false
-    },
-    onDateSelected = {
-        showDatePicker = false
-        currentDate = formatDateFromMillis(it)
-    }
+    show = show,
+    onDateSelected = { date = it; show = false },
+    onDismiss = { show = false },
+    initialDate = date
 )
+```
 
+---
 
+← [Back to Home](Home)

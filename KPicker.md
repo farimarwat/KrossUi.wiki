@@ -1,76 +1,79 @@
-# 🔽 `KPicker` Component Documentation
+# 📘 `KPicker`
 
-A multiplatform (Android + iOS) simple wheel-style picker for Kotlin apps, useful for selecting a single item from a list.
+A cross-platform wheel picker for a list of strings.
 
 ---
 
 ## 🔹 Overview
 
-| Element   | Type        | Description                        |
-|-----------|-------------|------------------------------------|
-| `KPicker` | Composable  | Platform-adaptive single item picker UI. |
+| Element | Type | Description |
+|---|---|---|
+| `KPicker` | Composable | Scrollable wheel/list picker. |
+| `KPickerColors` | Data class | Colors of a `KPicker`. |
 
 ---
 
 ## 🧩 KPicker
 
-**Definition**:  
-A lightweight picker component that displays a scrollable list of items and notifies when an item is selected. Suitable for date pickers, option selectors, and other similar UI elements.
+**Definition**: A scrolling wheel picker. It is **controlled**: it shows `selectedIndex` and reports the user's choice through `onSelectedIndexChange`.
 
 ### Parameters
 
-| Parameter         | Type                         | Default             | Description                                                                 |
-|------------------|------------------------------|---------------------|-----------------------------------------------------------------------------|
-| `items`          | `List<String>`               | –                   | The list of items to be displayed in the picker.                           |
-| `onItemSelected` | `(String) -> Unit`           | –                   | Callback function triggered when an item is selected.                      |
-| `modifier`       | `Modifier`                   | `Modifier`          | Modifier to style or position the picker.                                  |
-| `colors`         | `KPickerColors`              | `KPickerDefaults.colors()` | Defines text and background color for the picker.                          |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `items` | `List<String>` | — | Values to choose from. |
+| `selectedIndex` | `Int` | — | Index of the selected item. |
+| `onSelectedIndexChange` | `(Int) -> Unit` | — | Called with the index the user selected. |
+| `modifier` | `Modifier` | `Modifier` | Modifier applied to the picker. |
+| `contentDescription` | `String?` | `null` | Screen-reader label: what is being picked. |
+| `colors` | `KPickerColors` | `KPickerDefaults.colors()` | Picker colors. |
 
 ---
 
-## 🎨 `KPickerColors`
+## 🎨 KPickerColors
 
-Defines color configuration for the picker component.
+Colors of a `KPicker`.
 
-| Property          | Type     | Description                                     |
-|-------------------|----------|-------------------------------------------------|
-| `backgroundColor` | `Color`  | Background color of the picker container.       |
-| `textColor`       | `Color`  | Text color for picker items.                    |
+### Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `containerColor` | `Color` | Background. |
+| `contentColor` | `Color` | Selected item text color. |
+| `disabledContainerColor` | `Color` | Reserved. |
+| `disabledContentColor` | `Color` | Text color of the items that are not selected (Android). |
 
 ---
 
-## ⚙️ `KPickerDefaults`
+## 📱 Platform behavior
 
-Provides default color values for `KPicker`.
+| Platform | Renders as |
+|---|---|
+| Android | Wheel-style list (Material colors); rows are selectable radio items, 48 dp high. |
+| iOS | Native `UIPickerView` wheel. |
 
-### `colors(...)`
+---
 
-| Parameter         | Type     | Default Value         | Description                                     |
-|-------------------|----------|-----------------------|-------------------------------------------------|
-| `backgroundColor` | `Color`  | `Color.LightGray`     | Background color for the picker container.      |
-| `textColor`       | `Color`  | `Color.Black`         | Color of the picker items text.                 |
+## ♿ Accessibility
 
-Returns a `KPickerColors` instance with the provided or default values.
+Give `contentDescription` (e.g. "Fruit"). Android rows are announced as radio buttons with their selected state.
 
 ---
 
 ## ✅ Usage Example
 
 ```kotlin
-val fruits = listOf("Apple", "Mango", "Grapes", "Pineapple", "Banana")
+val fruits = listOf("Apple", "Mango", "Grapes")
+var index by rememberSaveable { mutableStateOf(0) }
 
 KPicker(
-    modifier = Modifier.fillMaxWidth(),
     items = fruits,
-    onItemPicked = { selectedItem ->
-        println("Picked: $selectedItem")
-    }
+    selectedIndex = index,
+    onSelectedIndexChange = { index = it },
+    contentDescription = "Fruit"
 )
 ```
 
-> 🔹 **Note:**  
-> - `items` is a list of strings to display in the picker.  
-> - `onItemPicked` returns the selected item as a string.  
-> - Picker adapts natively: shows a spinner on Android and wheel picker on iOS.
+---
 
-
+← [Back to Home](Home)

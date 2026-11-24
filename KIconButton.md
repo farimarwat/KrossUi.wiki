@@ -1,60 +1,98 @@
-# 🎯 `KIconButton` Component Documentation
+# 📘 `KIconButton`
 
-A platform-aware icon button for Kotlin Multiplatform apps. Provides a customizable button with optional icon and text, supporting both Android and iOS.
+A cross-platform button with an icon and/or a title.
 
 ---
 
 ## 🔹 Overview
 
-| Element         | Type        | Description                                      |
-|-----------------|-------------|--------------------------------------------------|
-| `KIconButton`   | Composable  | Clickable button with icon and optional label.  |
+| Element | Type | Description |
+|---|---|---|
+| `KIconButton` | Composable | Button with an icon (Drawable on Android, SF Symbol on iOS). |
+| `KIconButtonColors` | Data class | Colors of a `KIconButton` in enabled and disabled states. |
+| `KIconButtonDefaults` | Object | Default values: every value is *unspecified* = native look. |
 
 ---
 
 ## 🧩 KIconButton
 
-**Definition**:  
-A cross-platform button component that supports displaying an icon and an optional label. Automatically adapts to Android (`DrawableResource`) and iOS (`SF Symbol`) icons.
+**Definition**: A button with an icon and/or a title that renders the native control on each platform.
 
 ### Parameters
 
-| Parameter       | Type                      | Default                            | Description                                                                 |
-|------------------|---------------------------|-------------------------------------|-----------------------------------------------------------------------------|
-| `modifier`        | `Modifier`                | `Modifier`                          | Modifier to style or position the button.                                   |
-| `title`           | `String?`                 | `null`                              | Optional label to show beside the icon.                                     |
-| `onClick`         | `() -> Unit`              | –                                   | Lambda invoked when the button is clicked.                                  |
-| `colors`          | `KIconButtonColors`       | `KIconButtonDefaults.colors()`      | Button and content colors in various states.                                |
-| `fontSize`        | `TextUnit`                | `KIconButtonDefaults.FontSize`      | Font size for the label text.                                               |
-| `cornerRadius`    | `Double`                  | `KIconButtonDefaults.CornerRadius`  | Corner radius for the button shape.                                         |
-| `isEnabled`       | `Boolean`                 | `true`                              | Enables or disables the button.                                             |
-| `iosIcon`         | `String?`                 | `null`                              | iOS-specific SF Symbol name (e.g., `"star.fill"`).                          |
-| `androidIcon`     | `DrawableResource?`       | `null`                              | Android-specific drawable resource ID.                                      |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `onClick` | `() -> Unit` | — | Called when the button is tapped. |
+| `modifier` | `Modifier` | `Modifier` | Modifier applied to the button. |
+| `enabled` | `Boolean` | `true` | Whether the button can be tapped. |
+| `title` | `String?` | `null` | Optional text next to the icon. |
+| `iosIcon` | `String?` | `null` | SF Symbol name used on iOS, e.g. `"star.fill"`. |
+| `androidIcon` | `DrawableResource?` | `null` | Drawable resource used on Android. |
+| `contentDescription` | `String?` | `null` | Screen-reader label; **required when there is no `title`**. |
+| `colors` | `KIconButtonColors` | `KIconButtonDefaults.colors()` | Enabled/disabled colors. |
+| `fontSize` | `TextUnit` | `KIconButtonDefaults.FontSize` | Title size (unspecified = native). |
+| `cornerRadius` | `Dp` | `KIconButtonDefaults.CornerRadius` | Corner radius (Android and iOS before 26). |
 
 ---
 
-## 🎨 `KIconButtonColors`
+## 🎨 KIconButtonColors
 
-Defines the visual appearance of the button based on its state.
+Colors of a `KIconButton` in enabled and disabled states.
 
-| Property                 | Type     | Description                          |
-|--------------------------|----------|--------------------------------------|
-| `containerColor`         | `Color`  | Background color for the enabled state. |
-| `contentColor`           | `Color`  | Icon and text color in enabled state. |
-| `disabledContainerColor` | `Color`  | Background color when disabled.       |
-| `disabledContentColor`   | `Color`  | Icon/text color when disabled.        |
+### Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `containerColor` | `Color` | Background when enabled (iOS 26: tints the glass). |
+| `contentColor` | `Color` | Label/icon color when enabled. |
+| `disabledContainerColor` | `Color` | Background when disabled (unspecified: the system dims it). |
+| `disabledContentColor` | `Color` | Label/icon color when disabled. |
 
 ---
 
-## 🧰 `KIconButtonDefaults`
+## ⚙️ KIconButtonDefaults
 
-Default values used by `KIconButton`.
+Every default is **unspecified**: the platform draws its native look (your app's `MaterialTheme` on Android, the system appearance on iOS). Pass a value only to override it.
 
-| Property        | Type         | Default Value         | Description                    |
-|------------------|--------------|------------------------|--------------------------------|
-| `colors()`       | Function     | Predefined color set   | Returns default color scheme. |
-| `FontSize`       | `TextUnit`   | `14.sp`                | Default font size.            |
-| `CornerRadius`   | `Double`     | `8.0`                  | Default corner radius.        |
+### 🎛️ colors(...)
+
+Creates a `KIconButtonColors`. Every parameter defaults to `Color.Unspecified` (platform default).
+
+| Parameter | Type | Default |
+|---|---|---|
+| `containerColor` | `Color` | `Color.Unspecified` |
+| `contentColor` | `Color` | `Color.Unspecified` |
+| `disabledContainerColor` | `Color` | `Color.Unspecified` |
+| `disabledContentColor` | `Color` | `Color.Unspecified` |
+
+### 🔤 FontSize
+
+| Type | Value | Description |
+|---|---|---|
+| `TextUnit` | `TextUnit.Unspecified` | Native title size. |
+
+### 🟦 CornerRadius
+
+| Type | Value | Description |
+|---|---|---|
+| `Dp` | `Dp.Unspecified` | Native shape. |
+
+---
+
+## 📱 Platform behavior
+
+| Platform | Renders as |
+|---|---|
+| Android | Material 3 `Button` with a leading icon. |
+| iOS 26+ | Native **prominent Liquid Glass** button (capsule; system controls shape and disabled look). |
+| iOS 15–25 | Native filled `UIButton.Configuration`. |
+| iOS 14 | Classic `UIButton` with a background color. |
+
+---
+
+## ♿ Accessibility
+
+Give `contentDescription` when only an icon is shown — otherwise iOS VoiceOver would read the SF Symbol name.
 
 ---
 
@@ -62,20 +100,24 @@ Default values used by `KIconButton`.
 
 ```kotlin
 KIconButton(
-    modifier = Modifier
-        .fillMaxWidth(),
+    onClick = { /* favourite */ },
     title = "Favourite",
-    iosIcon = "star.fill", // ✅ Use SF Symbols on iOS
-    androidIcon = Res.drawable.ic_star, // ✅ Use drawables for Android
-    onClick = {
-        println("Icon Button Pressed")
-    }
+    iosIcon = "star.fill",
+    androidIcon = Res.drawable.ic_star
 )
 ```
 
-> 🔹 **Note:**  
-> - On **iOS**, always use a valid **SF Symbol** (e.g., `"star.fill"`).  
-> - On **Android**, provide a proper **drawable resource** (e.g., `Res.drawable.ic_star`).
+**Icon only**
 
+```kotlin
+KIconButton(
+    onClick = { /* favourite */ },
+    iosIcon = "star.fill",
+    androidIcon = Res.drawable.ic_star,
+    contentDescription = "Favourite"
+)
+```
 
 ---
+
+← [Back to Home](Home)

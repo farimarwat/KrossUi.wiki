@@ -1,116 +1,88 @@
-# 📋 `KMenu` Component Documentation
+# 📘 `KMenu`
 
-A multiplatform composable menu component for Kotlin apps, supporting Android and iOS platforms.
+A cross-platform button that opens a native menu.
 
 ---
 
 ## 🔹 Overview
 
-| Element   | Type        | Description                        |
-|-----------|-------------|------------------------------------|
-| `KMenu`   | Composable  | Platform-adaptive dropdown menu.  |
+| Element | Type | Description |
+|---|---|---|
+| `KMenu` | Composable | Popup menu with icon support. |
+| `KMenuColors` | Data class | Colors of a `KMenu`. |
+| `KMenuItem` | Data class | One menu entry. |
 
 ---
 
 ## 🧩 KMenu
 
-**Definition**:  
-A platform-aware menu UI component that displays a list of selectable items, with optional platform-specific icons and custom styling.
+**Definition**: A button that opens a native menu of items. The button shows the icon when one is given for the platform, otherwise `title`.
 
 ### Parameters
 
-| Parameter      | Type                         | Default                        | Description                                                                 |
-|----------------|------------------------------|--------------------------------|-----------------------------------------------------------------------------|
-| `title`        | `String`                     | `"Hello"`                      | Title of the menu button or menu section.                                  |
-| `iOSIcon`      | `String?`                    | `null`                         | SF Symbol icon name for iOS.                                               |
-| `androidIcon`  | `DrawableResource?`          | `null`                         | Drawable resource for Android.                                             |
-| `items`        | `List<KMenuItem>`            | –                              | List of items to be displayed in the menu.                                 |
-| `onItemClick`  | `(KMenuItem) -> Unit`        | –                              | Callback when a menu item is selected.                                     |
-| `modifier`     | `Modifier`                   | `Modifier`                     | Modifier for styling or layout.                                            |
-| `colors`       | `KMenuColors`                | `KMenuDefaults.colors()`       | Colors for background, content, and disabled state.                        |
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `items` | `List<KMenuItem>` | — | Menu entries. |
+| `onItemClick` | `(KMenuItem) -> Unit` | — | Called with the entry the user picked. |
+| `modifier` | `Modifier` | `Modifier` | Modifier applied to the menu button. |
+| `title` | `String` | `""` | Text of the button when no icon is given. |
+| `iosIcon` | `String?` | `null` | SF Symbol for the button on iOS, e.g. `"ellipsis.circle"`. |
+| `androidIcon` | `DrawableResource?` | `null` | Drawable for the button on Android. |
+| `contentDescription` | `String?` | `null` | Screen-reader label (defaults to `title`); set it for icon-only menus. |
+| `colors` | `KMenuColors` | `KMenuDefaults.colors()` | Menu colors. |
 
 ---
 
-## 🧾 `KMenuItem`
+## 📄 KMenuItem
 
-Represents a single item in the menu.
-
-| Property      | Type                  | Default   | Description                                          |
-|---------------|-----------------------|-----------|------------------------------------------------------|
-| `title`       | `String`              | –         | Text shown for the menu item.                       |
-| `androidIcon` | `DrawableResource?`   | `null`    | Icon for Android (drawable resource).               |
-| `iosIcon`     | `String?`             | `null`    | Icon for iOS (SF Symbol name).                      |
-| `enabled`     | `Boolean`             | `true`    | Whether the item is enabled and clickable.          |
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `title` | `String` | — | Entry text. |
+| `androidIcon` | `DrawableResource?` | `null` | Icon on Android. |
+| `iosIcon` | `String?` | `null` | SF Symbol on iOS. |
+| `enabled` | `Boolean` | `true` | Disabled entries are shown but cannot be picked. |
 
 ---
 
-## 🎨 `KMenuColors`
+## 🎨 KMenuColors
 
-Defines color configuration for the menu component.
+Colors of a `KMenu`.
 
-| Property               | Type     | Description                                         |
-|------------------------|----------|-----------------------------------------------------|
-| `backgroundColor`      | `Color`  | Background color of the menu container.             |
-| `contentColor`         | `Color`  | Color of active (enabled) text and icons.           |
-| `disabledContentColor` | `Color`  | Color of disabled text and icons.                   |
+### Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `containerColor` | `Color` | Menu background (Android). |
+| `contentColor` | `Color` | Item / button text color. |
+| `disabledContentColor` | `Color` | Disabled item color (Android). |
 
 ---
 
-## ⚙️ `KMenuDefaults`
+## 📱 Platform behavior
 
-Houses default color values for `KMenu`.
+| Platform | Renders as |
+|---|---|
+| Android | `IconButton` or `TextButton` that opens a Material 3 `DropdownMenu`. |
+| iOS | System `UIButton` that opens a native `UIMenu`. |
 
-### `colors(...)`
+---
 
-| Parameter               | Type     | Default Value                 | Description                                         |
-|--------------------------|----------|-------------------------------|-----------------------------------------------------|
-| `backgroundColor`        | `Color`  | `PlatformColors.systemGray`   | Background color of the menu.                       |
-| `contentColor`           | `Color`  | `PlatformColors.label`        | Content (text/icon) color for enabled state.        |
-| `disabledContentColor`   | `Color`  | `contentColor.copy(alpha=0.4f)` | Content color when disabled.                     |
+## ♿ Accessibility
 
-Returns a `KMenuColors` instance with the provided or default values.
+Give `contentDescription` for icon-only menus (e.g. "More options").
 
 ---
 
 ## ✅ Usage Example
 
 ```kotlin
-val menuItems = listOf(
-    KMenuItem(
-        title = "Home sweet Home",
-        androidIcon = Res.drawable.ic_home, // ✅ Use drawable for Android
-        iosIcon = "house" // ✅ Use SF Symbol for iOS
-    ),
-    KMenuItem(
-        title = "Favourite",
-        androidIcon = Res.drawable.ic_star,
-        iosIcon = "star.fill"
-    ),
-    KMenuItem(
-        title = "Settings",
-        androidIcon = Res.drawable.ic_settings,
-        iosIcon = "gear"
-    )
-)
-
 KMenu(
-    title = "Menu",
-    items = menuItems,
-    androidIcon = Res.drawable.ic_settings, // ✅ Use Android drawable icon
-    iOSIcon = "gear", // ✅ Use SF Symbol on iOS
-    onItemClick = { selectedItem ->
-        println("Clicked: ${selectedItem.title}")
-    }
+    items = listOf(KMenuItem("Edit", iosIcon = "pencil"), KMenuItem("Delete", enabled = false)),
+    onItemClick = { item -> /* handle */ },
+    title = "Actions"
 )
 ```
 
-> 🔹 **Note:**  
-> - On **iOS**, always use valid **SF Symbols** (e.g., `"gear"`).  
-> - On **Android**, provide appropriate **drawable resources** (e.g., `Res.drawable.ic_settings`).  
-> - The `title`, `iOSIcon`, and `androidIcon` in `KMenu(...)` define the **trigger button's appearance**.  
-> - If you want the trigger to show only a **text button**, provide only the `title`.  
-> - If you want an **icon-only button**, provide both `iosIcon` and `androidIcon`.  
-> - You can also combine both **icon and text** — after clicking, the dropdown menu will appear.
-
-
 ---
+
+← [Back to Home](Home)
